@@ -1,7 +1,6 @@
-var serviceName = "Folder Cleaner Service";
+var builder = Host.CreateApplicationBuilder(args);
 
-await Host
-    .CreateDefaultBuilder(args)
-    .UseWindowsService(config => config.ServiceName = serviceName)
-    .ConfigureServices(services => services.AddHostedService<Worker>())
-    .RunConsoleAsync();
+builder.Services.AddWindowsService(options => options.ServiceName = "Folder Cleaner Service");
+builder.Services.AddHostedService<Worker>();
+
+await builder.Build().RunAsync();
